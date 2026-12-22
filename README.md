@@ -48,19 +48,9 @@ terraform fmt
 terraform validate
 terraform plan
 terraform apply
-```
-
-To retrieve the application URL:
-
-```bash
-terraform output load_balancer_url
-```
-
-To remove the infrastructure and stop ongoing resource charges:
-
-```bash
+terraform output load_balancer_url 
 terraform destroy
-```
+
 
 ## Screenshots
 
