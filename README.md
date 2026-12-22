@@ -18,7 +18,7 @@ The project includes:
 - **Application Load Balancer:** Distributes incoming HTTP traffic.
 - **EC2 Instances:** Amazon Linux 2023 running Apache HTTP Server.
 - **Auto Scaling Group:** Maintains two instances, with a maximum capacity of three.
-- **Target Tracking Scaling:** Adjusts capacity based on average CPU utilization, targeting 50%.
+- **Target Tracking Scaling:** Targets average CPU utilization of 50%.
 - **CloudWatch Alarm:** Monitors CPU utilization and triggers an alarm above 80%.
 - **AWS Systems Manager:** Allows instance management without SSH access.
 - **IAM:** Provides EC2 instances with the permissions required for Systems Manager.
@@ -40,17 +40,49 @@ The project includes:
 
 The infrastructure was provisioned using Terraform through AWS CloudShell.
 
-Typical Terraform workflow:
+### Terraform Commands
+
+Initialize Terraform:
 
 ```bash
 terraform init
-terraform fmt
-terraform validate
-terraform plan
-terraform apply
-terraform output load_balancer_url 
-terraform destroy
+```
 
+Format the configuration:
+
+```bash
+terraform fmt
+```
+
+Validate the configuration:
+
+```bash
+terraform validate
+```
+
+Review the deployment plan:
+
+```bash
+terraform plan
+```
+
+Deploy the infrastructure:
+
+```bash
+terraform apply
+```
+
+Retrieve the application URL:
+
+```bash
+terraform output load_balancer_url
+```
+
+To remove the infrastructure and stop ongoing resource charges:
+
+```bash
+terraform destroy
+```
 
 ## Screenshots
 
@@ -66,7 +98,7 @@ Through this project, I gained hands-on experience with:
 - Managing EC2 instances with Auto Scaling.
 - Implementing CPU-based scaling policies.
 - Monitoring infrastructure with CloudWatch.
-- Using IAM roles and Systems Manager for secure instance management.
+- Using IAM roles and Systems Manager for instance management.
 - Validating and deploying infrastructure with Terraform.
 
 ## Project Goal
